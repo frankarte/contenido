@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frank Arteaga | Producción de Contenido</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark: #0F172A;  /* Azul Profundo */
+    --accent-blue: #3B82F6;   /* Azul Acento */
+    --cta-orange: #F97316;    /* Naranja Señal */
+    --text-muted: #64748B;    /* Gris Medio */
+    --white: #FFFFFF;
+    /* Tipografía Fluida */
+    --font-main: 'Montserrat', sans-serif;
+    --font-brand: 'Playfair Display', serif; /* Simulación Hastegi */
+  }
+  @font-face {
+  font-family: 'Hastegi';
+  src: url('Font/Hastegi.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-main);
+    background-color: #f1f5f9;
+    color: var(--primary-dark);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    min-height: 100vh;
+  }
+
+  /* --- HEADER RESPONSIVO --- */
+  .header {
+    background: var(--primary-dark);
+    padding: clamp(40px, 8vw, 80px) clamp(20px, 5vw, 50px);
+    color: var(--white);
+    border-bottom: 6px solid var(--cta-orange);
+  }
+
+  .brand-name {
+    font-family: 'Hastegi', serif; /* Usamos serif como respaldo */
+    font-size: clamp(70px, 15vw, 76px);
+    letter-spacing: 1px;
+    margin-bottom: -3px;
+    text-align: center;
+    display: block; 
+    width: 100%;
+    
+  }
+
+  .brand-tagline {
+    font-size: clamp(10px, 3vw, 14px);
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    display: block;
+    text-align-last: center;
+  }
+
+  .hero-title {
+    font-size: clamp(28px, 7vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero-title span { color: var(--accent-blue); }
+
+  .hero-desc {
+    font-size: clamp(14px, 4vw, 18px);
+    max-width: 600px;
+    font-weight: 300;
+    opacity: 0.9;
+  }
+
+  /* --- SECCIÓN PROCESO --- */
+  .process-section {
+    padding: clamp(30px, 6vw, 50px);
+    background: #f8fafc;
+  }
+
+  .section-label {
+    color: var(--cta-orange);
+    font-weight: 700;
+    font-size: clamp(11px, 2.5vw, 13px);
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    display: block;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+  }
+
+  .process-item h4 { font-size: 14px; margin-bottom: 5px; }
+  .process-item p { font-size: 12px; color: var(--text-muted); }
+
+  /* --- PAQUETES (MOVIL: 1 COLUMNA) --- */
+  .packages-section {
+    padding: clamp(30px, 6vw, 60px) clamp(20px, 5vw, 50px);
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+  }
+
+  .card {
+    border: 1px solid #e2e880;
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: var(--white);
+  }
+
+  .card.featured {
+    border: 2px solid var(--accent-blue);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.1);
+  }
+
+  .card h3 { font-family: var(--font-brand); font-size: 24px; margin-bottom: 10px; }
+  .price { font-size: 22px; font-weight: 700; color: var(--accent-blue); margin-bottom: 20px; }
+
+  .features-list {
+    list-style: none;
+    font-size: clamp(13px, 3.5vw, 15px);
+    margin-bottom: 20px;
+  }
+
+  .features-list li {
+    margin-bottom: 12px;
+    padding-left: 25px;
+    position: relative;
+  }
+
+  .features-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--cta-orange);
+    font-weight: bold;
+  }
+
+  .disclaimer {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 40px;
+    font-style: italic;
+  }
+
+  /* --- CÓDIGO DE CIERRE --- */
+  .quote-section {
+    padding: 40px 20px;
+    text-align: center;
+    background: var(--primary-dark);
+    color: var(--white);
+  }
+
+  .quote-text {
+    font-family: var(--font-brand);
+    font-size: clamp(18px, 5vw, 24px);
+    font-style: italic;
+  }
+
+  /* --- FOOTER Y CONTACTO CLICKABLE --- */
+  .footer {
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+    background: var(--white);
+  }
+
+  .footer p { font-size: 14px; margin-bottom: 15px; font-weight: 700; }
+
+  .whatsapp-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cta-orange);
+    color: var(--white);
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: clamp(14px, 4vw, 16px);
+    transition: transform 0.2s ease;
+  }
+  
+  .portafolio {
+        color: var(--cta-orange);
+    font-weight: 900;
+    font-size: clamp(11px, 2.5vw, 13px);
+    margin-bottom: 25px;
+  }
+
+  .whatsapp-link:active { transform: scale(0.95); }
+
+  @media (max-width: 600px) {
+    .packages-grid { grid-template-columns: 1fr; }
+    .card.featured { transform: none; margin: 10px 0; }
+    .header { text-align: center; }
+    .hero-desc { margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="header">
+    <div class="brand-name">Frank Arteaga</div>
+    <span class="brand-tagline">Realizador Audiovisual | Estrategia de Contenido</span>
+    
+    <h1 class="hero-title">Contenido que<br><span>vende en redes.</span></h1>
+    <p class="hero-desc">Nos encargamos de crear el contenido. Tú te encargas de vender.</p> 
+  </header>
+
+  <section class="process-section">
+    <span class="section-label">Cómo trabajamos</span>
+    <div class="process-grid">
+      <div class="process-item">
+        <h4>1. Diagnóstico</h4>
+        <p>Definimos el contenido estratégico para tu negocio.</p>
+      </div>
+      <div class="process-item">
+        <h4>2. Producción</h4>
+        <p>Capturamos el material del mes en tu restaurante.</p>
+      </div>
+      <div class="process-item">
+        <h4>3. Edición</h4>
+        <p>Optimizamos cada pieza para alto impacto visual.</p>
+      </div>
+      <div class="process-item">
+        <h4>4. Entrega</h4>
+        <p>Todo el contenido listo para usar y publicar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="packages-section">
+    <span class="section-label">Planes de Producción</span>
+    <div class="packages-grid">
+      
+      <div class="card">
+        <h3>Esencial</h3>
+        <div class="price">$650.000 - $800.000</div>
+        <ul class="features-list">
+          <li>4 Reels (15–30 seg)</li>
+          <li>6 Piezas gráficas</li>
+          <li>8–10 Fotos producto</li> 
+          <li>1 Sesión de grabación</li>
+        </ul>
+      </div>
+
+      <div class="card featured">
+        <h3>Estándar</h3>
+        <div class="price">$1.100.000 - $1.350.000</div>
+        <ul class="features-list">
+          <li>8 Reels (15–45 seg)</li>
+          <li>10 Piezas gráficas</li>
+          <li>15–20 Fotos producto</li>
+          <li>2 Sesiones de grabación</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Full Pro</h3>
+        <div class="price">$1.600.000 - $1.950.000</div>
+        <ul class="features-list">
+          <li>12 Reels (15–60 seg)</li>
+          <li>16 Piezas gráficas</li>
+          <li>25–30 Fotos producto</li>
+          <li>3 Sesiones de grabación</li>
+        </ul>
+      </div>
+
+    </div>
+    <p class="disclaimer">* No incluye gestión de redes sociales ni publicación de contenido.</p>
+  </section>
+
+  <section class="quote-section">
+    <p class="quote-text">"Tú te encargas de la cocina, nosotros de que el mundo la quiera probar."</p>
+  </section>
+
+  <footer class="footer">
+    <p>¿Empezamos hoy?</p>
+    <a href="https://wa.me/573173282661" class="whatsapp-link">
+      Escribir al +57 317 328 2661
+    </a>
+  <!--
+    <div>
+    <a href="https://drive.google.com/drive/folders/1wM1q9WZpOhUg6a0H0215uZxAeeg9cWUb?usp=drive_link" class="portafolio">Portafolio</a>
+    </div>
+  -->
+    <div style="margin-top: 3px; font-size: 11px; color: var(--text-muted);">
+      Cali, Valle del Cauca
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
