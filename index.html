@@ -1,320 +1,861 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frank Arteaga | Producción de Contenido</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --primary-dark: #0F172A;  /* Azul Profundo */
-    --accent-blue: #3B82F6;   /* Azul Acento */
-    --cta-orange: #F97316;    /* Naranja Señal */
-    --text-muted: #64748B;    /* Gris Medio */
-    --white: #FFFFFF;
-    /* Tipografía Fluida */
-    --font-main: 'Montserrat', sans-serif;
-    --font-brand: 'Playfair Display', serif; /* Simulación Hastegi */
-  }
-  @font-face {
-  font-family: 'Hastegi';
-  src: url('Font/Hastegi.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frank Arteaga — Reels y fotos para negocios</title>
+  <meta name="description" content="Promoción de contenido audiovisual de temporada para negocios. Reels y fotos profesionales desde $100.000 hasta el 15 de diciembre." />
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  <!-- Tipografías oficiales de marca: Syne + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  body {
-    font-family: var(--font-main);
-    background-color: #f1f5f9;
-    color: var(--primary-dark);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              base: '#080C14',
+              surface: '#0D1423',
+              surfaceHover: '#111A2E',
+              blue: '#1A6BFF',
+              blueDark: '#1253CC',
+              muted: '#8A9BB0',
+            }
+          },
+          fontFamily: {
+            syne: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow': '0 0 36px rgba(26, 107, 255, 0.22)',
+            'glow-strong': '0 0 44px rgba(26, 107, 255, 0.38)',
+            'card': '0 20px 50px rgba(0, 0, 0, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
 
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    background: var(--white);
-    min-height: 100vh;
-  }
+  <style>
+    :root {
+      --blue: #1A6BFF;
+      --blue-glow: rgba(26, 107, 255, 0.22);
+      --base: #080C14;
+      --surface: #0D1423;
+      --white: #FFFFFF;
+      --muted: #8A9BB0;
+    }
 
-  /* --- HEADER RESPONSIVO --- */
-  .header {
-    background: var(--primary-dark);
-    padding: clamp(40px, 8vw, 80px) clamp(20px, 5vw, 50px);
-    color: var(--white);
-    border-bottom: 6px solid var(--cta-orange);
-  }
+    body {
+      background-color: var(--base);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  .brand-name {
-    font-family: 'Hastegi', serif; /* Usamos serif como respaldo */
-    font-size: clamp(70px, 15vw, 76px);
-    letter-spacing: 1px;
-    margin-bottom: -3px;
-    text-align: center;
-    display: block; 
-    width: 100%;
-    
-  }
+    h1, h2, h3, .font-brand {
+      font-family: 'Syne', sans-serif;
+    }
 
-  .brand-tagline {
-    font-size: clamp(10px, 3vw, 14px);
-    color: var(--accent-blue);
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
-    display: block;
-    text-align-last: center;
-  }
+    /* Resplandores ambientales de la identidad de Frank Arteaga */
+    .ambient-hero {
+      background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(26, 107, 255, 0.24) 0%, rgba(8, 12, 20, 0) 72%);
+    }
 
-  .hero-title {
-    font-size: clamp(28px, 7vw, 52px);
-    font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 20px;
-  }
-  .hero-title span { color: var(--accent-blue); }
+    .ambient-section {
+      background: radial-gradient(ellipse 55% 40% at 50% 50%, rgba(26, 107, 255, 0.14) 0%, rgba(8, 12, 20, 0) 75%);
+    }
 
-  .hero-desc {
-    font-size: clamp(14px, 4vw, 18px);
-    max-width: 600px;
-    font-weight: 300;
-    opacity: 0.9;
-  }
+    /* Línea azul con brillo del Wordmark */
+    .wordmark-rule {
+      width: 36px;
+      height: 2px;
+      background: var(--blue);
+      box-shadow: 0 0 12px rgba(26, 107, 255, 0.75);
+      border-radius: 2px;
+    }
 
-  /* --- SECCIÓN PROCESO --- */
-  .process-section {
-    padding: clamp(30px, 6vw, 50px);
-    background: #f8fafc;
-  }
+    /* Animación sutil para los placeholders de video 9:16 mientras se cargan los MP4 */
+    @keyframes subtlePulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.04); }
+    }
 
-  .section-label {
-    color: var(--cta-orange);
-    font-weight: 700;
-    font-size: clamp(11px, 2.5vw, 13px);
-    text-transform: uppercase;
-    margin-bottom: 25px;
-    display: block;
-  }
+    .reel-placeholder-glow {
+      animation: subtlePulseGlow 5s ease-in-out infinite;
+    }
 
-  .process-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 20px;
-  }
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(400%); }
+    }
 
-  .process-item h4 { font-size: 14px; margin-bottom: 5px; }
-  .process-item p { font-size: 12px; color: var(--text-muted); }
-
-  /* --- PAQUETES (MOVIL: 1 COLUMNA) --- */
-  .packages-section {
-    padding: clamp(30px, 6vw, 60px) clamp(20px, 5vw, 50px);
-  }
-
-  .packages-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-    margin-top: 30px;
-  }
-
-  .card {
-    border: 1px solid #e2e880;
-    border-radius: 12px;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    background: var(--white);
-  }
-
-  .card.featured {
-    border: 2px solid var(--accent-blue);
-    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.1);
-  }
-
-  .card h3 { font-family: var(--font-brand); font-size: 24px; margin-bottom: 10px; }
-  .price { font-size: 22px; font-weight: 700; color: var(--accent-blue); margin-bottom: 20px; }
-
-  .features-list {
-    list-style: none;
-    font-size: clamp(13px, 3.5vw, 15px);
-    margin-bottom: 20px;
-  }
-
-  .features-list li {
-    margin-bottom: 12px;
-    padding-left: 25px;
-    position: relative;
-  }
-
-  .features-list li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: var(--cta-orange);
-    font-weight: bold;
-  }
-
-  .disclaimer {
-    font-size: 11px;
-    color: var(--text-muted);
-    text-align: center;
-    margin-top: 40px;
-    font-style: italic;
-  }
-
-  /* --- CÓDIGO DE CIERRE --- */
-  .quote-section {
-    padding: 40px 20px;
-    text-align: center;
-    background: var(--primary-dark);
-    color: var(--white);
-  }
-
-  .quote-text {
-    font-family: var(--font-brand);
-    font-size: clamp(18px, 5vw, 24px);
-    font-style: italic;
-  }
-
-  /* --- FOOTER Y CONTACTO CLICKABLE --- */
-  .footer {
-    padding: 40px 20px;
-    text-align: center;
-    border-top: 1px solid #e2e8f0;
-    background: var(--white);
-  }
-
-  .footer p { font-size: 14px; margin-bottom: 15px; font-weight: 700; }
-
-  .whatsapp-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--cta-orange);
-    color: var(--white);
-    padding: 15px 30px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: clamp(14px, 4vw, 16px);
-    transition: transform 0.2s ease;
-  }
-  
-  .portafolio {
-        color: var(--cta-orange);
-    font-weight: 900;
-    font-size: clamp(11px, 2.5vw, 13px);
-    margin-bottom: 25px;
-  }
-
-  .whatsapp-link:active { transform: scale(0.95); }
-
-  @media (max-width: 600px) {
-    .packages-grid { grid-template-columns: 1fr; }
-    .card.featured { transform: none; margin: 10px 0; }
-    .header { text-align: center; }
-    .hero-desc { margin: 0 auto; }
-  }
-</style>
+    .reel-scan {
+      animation: scanline 6s linear infinite;
+    }
+  </style>
 </head>
-<body>
+<body class="selection:bg-[#1A6BFF] selection:text-white">
 
-<div class="container">
-  <header class="header">
-    <div class="brand-name">Frank Arteaga</div>
-    <span class="brand-tagline">Realizador Audiovisual | Estrategia de Contenido</span>
-    
-    <h1 class="hero-title">Contenido que<br><span>vende en redes.</span></h1>
-    <p class="hero-desc">Nos encargamos de crear el contenido. Tú te encargas de vender.</p> 
+  <!-- =====================================================================
+       CONFIGURACIÓN RÁPIDA DE WHATSAPP Y RECURSOS (EDITAR AQUÍ)
+       Número real de WhatsApp configurado: 573173282661
+  ====================================================================== -->
+  <script>
+    const CONFIG = {
+      WHATSAPP_NUMBER: "573173282661",
+      MSG_HERO: "Hola Frank, vi tu promoción de temporada para negocios. Quiero información para darle movimiento a mis redes.",
+      MSG_ARRANQUE: "Hola Frank, me interesa el paquete ARRANQUE ($100.000 tarifa de diciembre hasta el 15). ¿Qué horarios tienes disponibles?",
+      MSG_IMPULSO: "Hola Frank, quiero apartar el paquete IMPULSO ($270.000 tarifa de diciembre hasta el 15). ¿Cuándo podemos agendar la grabación?",
+      MSG_CONSTANTE: "Hola Frank, me interesa el paquete CONSTANTE ($420.000 tarifa de diciembre hasta el 15) para mi negocio. Hablemos.",
+      MSG_CIERRE: "Hola Frank, quiero aprovechar la tarifa de diciembre antes del 15 para mi negocio. ¿Me cuentas cómo agendamos?"
+    };
+  </script>
+
+  <!-- =====================================================================
+       CABECERA MINIMALISTA CON WORDMARK OFICIAL
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-[#1A6BFF]/15 bg-[#080C14]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Wordmark Compacto Horizontal -->
+      <a href="#" class="group flex items-center gap-3.5 focus:outline-none">
+        <div class="flex flex-col">
+          <span class="font-brand text-lg font-medium tracking-[0.05em] text-white sm:text-xl">
+            Frank Arteaga
+          </span>
+          <div class="wordmark-rule mt-1 transition-all duration-300 group-hover:w-12"></div>
+        </div>
+        <span class="hidden h-6 w-px bg-[#1A6BFF]/40 sm:inline-block"></span>
+        <span class="hidden font-brand text-[10px] uppercase leading-tight tracking-[0.22em] text-[#1A6BFF] sm:inline-block">
+          Producción<br />Audiovisual
+        </span>
+      </a>
+
+      <!-- Acceso rápido a paquetes y WhatsApp -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a href="#paquetes" class="hidden text-xs font-medium tracking-wide text-[#8A9BB0] transition hover:text-white md:inline-block">
+          Ver paquetes
+        </a>
+        <a
+          data-wa-link="MSG_HERO"
+          href="https://wa.me/573173282661"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-[#1A6BFF]/40 bg-[#0D1423] px-4 py-2 font-brand text-xs font-medium tracking-wide text-white transition hover:border-[#1A6BFF] hover:bg-[#1A6BFF] hover:shadow-glow"
+        >
+          <!-- Ícono WhatsApp SVG -->
+          <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.86-9.91 9.86Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+          </svg>
+          <span>Cotizar</span>
+        </a>
+      </div>
+    </div>
   </header>
 
-  <section class="process-section">
-    <span class="section-label">Cómo trabajamos</span>
-    <div class="process-grid">
-      <div class="process-item">
-        <h4>1. Diagnóstico</h4>
-        <p>Definimos el contenido estratégico para tu negocio.</p>
-      </div>
-      <div class="process-item">
-        <h4>2. Producción</h4>
-        <p>Capturamos el material del mes en tu restaurante.</p>
-      </div>
-      <div class="process-item">
-        <h4>3. Edición</h4>
-        <p>Optimizamos cada pieza para alto impacto visual.</p>
-      </div>
-      <div class="process-item">
-        <h4>4. Entrega</h4>
-        <p>Todo el contenido listo para usar y publicar.</p>
-      </div>
-    </div>
-  </section>
+  <main>
+    <!-- =====================================================================
+         1. PORTADA (HERO SECTION)
+    ====================================================================== -->
+    <section class="ambient-hero relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <!-- Etiqueta superior de temporada -->
+        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#1A6BFF]/30 bg-[#0D1423]/90 px-4 py-1.5 shadow-glow">
+          <span class="h-2 w-2 rounded-full bg-[#1A6BFF] shadow-[0_0_8px_#1A6BFF]"></span>
+          <span class="font-brand text-[11px] font-medium uppercase tracking-[0.24em] text-[#1A6BFF]">
+            Promoción de temporada
+          </span>
+        </div>
 
-  <section class="packages-section">
-    <span class="section-label">Planes de Producción</span>
-    <div class="packages-grid">
-      
-      <div class="card">
-        <h3>Esencial</h3>
-        <div class="price">$650.000 - $800.000</div>
-        <ul class="features-list">
-          <li>4 Reels (15–30 seg)</li>
-          <li>6 Piezas gráficas</li>
-          <li>8–10 Fotos producto</li> 
-          <li>1 Sesión de grabación</li>
-        </ul>
+        <!-- Titular principal claro y directo -->
+        <h1 class="font-brand text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl">
+          Reels y fotos para negocios
+        </h1>
+
+        <!-- Subtítulo persuasivo orientado a acción y temporada -->
+        <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#8A9BB0] sm:text-lg">
+          Dale movimiento real a tus redes esta temporada sin complicarte grabando ni editando. Voy hasta tu negocio, creamos contenido profesional y lo recibes listo para atraer clientes.
+        </p>
+
+        <!-- Botón principal de conversión directa a WhatsApp -->
+        <div class="mt-9 flex flex-col items-center justify-center gap-4">
+          <a
+            data-wa-link="MSG_HERO"
+            href="https://wa.me/573173282661"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex w-full max-w-sm items-center justify-center gap-3 rounded-xl bg-[#1A6BFF] px-7 py-4 font-brand text-base font-semibold tracking-wide text-white shadow-glow-strong transition-all duration-200 hover:bg-[#1253CC] hover:scale-[1.01] active:scale-[0.99] sm:w-auto"
+          >
+            <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.86-9.91 9.86Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+            </svg>
+            <span>Agendar por WhatsApp</span>
+          </a>
+
+          <!-- Micro-copy de urgencia suave -->
+          <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[#8A9BB0]">
+            <span class="inline-flex items-center gap-1.5 font-medium text-white/90">
+              <svg class="h-3.5 w-3.5 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Tarifas de diciembre vigentes hasta el 15
+            </span>
+            <span class="hidden text-[#8A9BB0]/40 sm:inline">•</span>
+            <span>Desde $100.000 COP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. MUESTRA DE TRABAJO (TRES VIDEOS VERTICALES 9:16 LIMPIOS)
+    ====================================================================== -->
+    <section id="muestra" class="border-t border-[#1A6BFF]/10 py-16 sm:py-24">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="mb-10 text-center sm:mb-12">
+          <p class="font-brand text-[11px] font-medium uppercase tracking-[0.28em] text-[#1A6BFF]">
+            Portafolio vertical
+          </p>
+          <h2 class="mt-2.5 font-brand text-2xl font-semibold text-white sm:text-4xl">
+            Así se ve tu negocio en movimiento
+          </h2>
+          <p class="mx-auto mt-3 max-w-xl text-sm text-[#8A9BB0] sm:text-base">
+            Formato vertical 9:16 pensado para retener atención desde el primer segundo en Instagram Reels y TikTok.
+          </p>
+        </div>
+
+        <!-- Grid de 3 contenedores verticales 9:16 limpios (sin textos ni etiquetas temáticas) -->
+        <!-- NOTA PARA FRANK: Agrega tu archivo MP4 en <source src="ruta-de-tu-video.mp4" type="video/mp4" /> dentro de cada <video> -->
+        <div class="mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-6">
+
+          <!-- REEL 1 -->
+          <div class="reel-card group relative mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#1A6BFF]/20 bg-[#0D1423] shadow-card sm:max-w-none">
+            <div class="relative aspect-[9/16] w-full overflow-hidden bg-[#0A101D]">
+              <!-- Video de Youtube -->
+              <!-- REEL 1 (YouTube Short: https://www.youtube.com/shorts/OkMsv2Vftw0) -->
+            <div class="reel-card group relative mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#1A6BFF]/20 bg-[#0D1423] shadow-card sm:max-w-none">
+              <div class="relative aspect-[9/16] w-full overflow-hidden bg-[#0A101D]">
+                <!-- Placeholder sutil detrás mientras carga el iframe -->
+                <div class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+                  <div class="reel-placeholder-glow absolute -top-10 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#1A6BFF]/25 blur-2xl"></div>
+                </div>
+
+                <!-- Iframe responsivo de YouTube Short (sonido apagado al inicio: mute=1) -->
+                <iframe
+                  class="relative z-10 h-full w-full border-0"
+                  src="https://www.youtube.com/embed/OkMsv2Vftw0?autoplay=0&loop=&playlist=OkMsv2Vftw0&playsinline=1&rel=0&modestbranding=1"
+                  title="Reel 1 — Cocktail Bar"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <div class="reel-fallback pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+                <div class="reel-placeholder-glow absolute -top-10 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#1A6BFF]/25 blur-2xl"></div>
+                <div class="reel-scan absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-[#1A6BFF]/10 to-transparent"></div>
+
+                <div class="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-[#1A6BFF]/40 bg-[#080C14]/80 text-[#1A6BFF] shadow-glow">
+                  <svg class="ml-0.5 h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- REEL 2 -->
+          <div class="reel-card group relative mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#1A6BFF]/20 bg-[#0D1423] shadow-card sm:max-w-none">
+            <div class="relative aspect-[9/16] w-full overflow-hidden bg-[#0A101D]">
+              <!-- Video de Youtube -->
+              <!-- REEL 2 (YouTube Short: https://www.youtube.com/shorts/DJkFakGYd_c) -->
+            <div class="reel-card group relative mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#1A6BFF]/20 bg-[#0D1423] shadow-card sm:max-w-none">
+              <div class="relative aspect-[9/16] w-full overflow-hidden bg-[#0A101D]">
+                <!-- Placeholder sutil detrás mientras carga el iframe -->
+                <div class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+                  <div class="reel-placeholder-glow absolute -top-10 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#1A6BFF]/25 blur-2xl"></div>
+                </div>
+
+                <!-- Iframe responsivo de YouTube Short (sonido apagado al inicio: mute=1) -->
+                <iframe
+                  class="relative z-10 h-full w-full border-0"
+                  src="https://www.youtube.com/embed/DJkFakGYd_c?autoplay=0&loop=&playlist=DJkFakGYd_c&playsinline=1&rel=0&modestbranding=1"
+                  title="Reel 2 — Lauren Cosmetic"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <div class="reel-fallback pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+                <div class="reel-placeholder-glow absolute -top-10 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#1A6BFF]/25 blur-2xl"></div>
+                <div class="reel-scan absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-[#1A6BFF]/10 to-transparent"></div>
+
+                <div class="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-[#1A6BFF]/40 bg-[#080C14]/80 text-[#1A6BFF] shadow-glow">
+                  <svg class="ml-0.5 h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          
+          
+          <!-- REEL 3 -->
+          <div class="reel-card group relative mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#1A6BFF]/20 bg-[#0D1423] shadow-card sm:max-w-none">
+            <div class="relative aspect-[9/16] w-full overflow-hidden bg-[#0A101D]">
+              <!-- Video de Youtube -->
+              <!-- REEL 3 (YouTube Short: https://www.youtube.com/shorts/SJaSOvQ9oU8) -->
+            <div class="reel-card group relative mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#1A6BFF]/20 bg-[#0D1423] shadow-card sm:max-w-none">
+              <div class="relative aspect-[9/16] w-full overflow-hidden bg-[#0A101D]">
+                <!-- Placeholder sutil detrás mientras carga el iframe -->
+                <div class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+                  <div class="reel-placeholder-glow absolute -top-10 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#1A6BFF]/25 blur-2xl"></div>
+                </div>
+
+                <!-- Iframe responsivo de YouTube Short (sonido apagado al inicio: mute=1) -->
+                <iframe
+                  class="relative z-10 h-full w-full border-0"
+                  src="https://www.youtube.com/embed/SJaSOvQ9oU8?autoplay=0&loop=&playlist=SJaSOvQ9oU8&playsinline=1&rel=0&modestbranding=1"
+                  title="Reel 1 — Aftermovie, 15 años"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <div class="reel-fallback pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+                <div class="reel-placeholder-glow absolute -top-10 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#1A6BFF]/25 blur-2xl"></div>
+                <div class="reel-scan absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-[#1A6BFF]/10 to-transparent"></div>
+
+                <div class="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-[#1A6BFF]/40 bg-[#080C14]/80 text-[#1A6BFF] shadow-glow">
+                  <svg class="ml-0.5 h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. LOS TRES PAQUETES (PRECIOS Y CTA INDIVIDUAL)
+    ====================================================================== -->
+    <section id="paquetes" class="ambient-section border-t border-[#1A6BFF]/10 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-12 text-center sm:mb-16">
+          <p class="font-brand text-[11px] font-medium uppercase tracking-[0.28em] text-[#1A6BFF]">
+            Tarifas especiales hasta el 15 de diciembre
+          </p>
+          <h2 class="mt-2.5 font-brand text-2xl font-semibold text-white sm:text-4xl">
+            Elige el ritmo de tu negocio
+          </h2>
+          <p class="mx-auto mt-3 max-w-xl text-sm text-[#8A9BB0] sm:text-base">
+            Todos los paquetes incluyen grabación presencial y edición profesional lista para publicar.
+          </p>
+        </div>
+
+        <!-- Grid de 3 paquetes comparativos -->
+        <div class="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-3 lg:gap-8">
+
+          <!-- PAQUETE 1: ARRANQUE -->
+          <article class="flex flex-col justify-between rounded-2xl border border-[#1A6BFF]/18 bg-[#0D1423] p-6 shadow-card transition duration-300 hover:border-[#1A6BFF]/40 sm:p-8">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-brand text-2xl font-semibold text-white">Arranque</h3>
+                <span class="rounded-full bg-[#080C14] px-3 py-1 text-[11px] font-medium text-[#8A9BB0]">
+                  Ideal para probar
+                </span>
+              </div>
+
+              <!-- Bloque de precio promocional vs normal -->
+              <div class="mt-6 border-b border-white/10 pb-6">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs text-[#8A9BB0]">Desde el 16 dic:</span>
+                  <span class="font-brand text-sm text-[#8A9BB0] line-through">$180.000</span>
+                </div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="font-brand text-4xl font-bold tracking-tight text-white sm:text-[42px]">
+                    $100.000
+                  </span>
+                  <span class="text-xs font-medium text-[#1A6BFF]">COP</span>
+                </div>
+                <p class="mt-1.5 text-xs font-medium text-[#1A6BFF]">
+                  Tarifa de diciembre (hasta el 15)
+                </p>
+              </div>
+
+              <!-- Lista exacta de entregables -->
+              <ul class="mt-6 space-y-3.5 text-sm text-white/90">
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="font-semibold text-white">1 Reel</strong> vertical editado</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="font-semibold text-white">2 Fotos</strong> editadas</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Grabación: <strong class="font-semibold text-white">30 min</strong></span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Entrega en <strong class="font-semibold text-white">48 h</strong></span>
+                </li>
+                <li class="flex items-start gap-3 rounded-xl border border-[#1A6BFF]/15 bg-[#080C14]/70 p-3 text-xs leading-relaxed text-[#8A9BB0]">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  <span><strong class="text-white">Incluye además:</strong> Subtítulos y música libre de derechos</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Botón WhatsApp Paquete Arranque -->
+            <div class="mt-8">
+              <a
+                data-wa-link="MSG_ARRANQUE"
+                href="https://wa.me/573173282661"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#1A6BFF]/45 bg-[#080C14] px-5 py-3.5 font-brand text-sm font-semibold text-white transition hover:border-[#1A6BFF] hover:bg-[#1A6BFF] hover:shadow-glow"
+              >
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.86-9.91 9.86Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                </svg>
+                <span>Elegir Arranque</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PAQUETE 2: IMPULSO (DESTACADO - MÁS ELEGIDO) -->
+          <article class="relative flex flex-col justify-between rounded-2xl border-2 border-[#1A6BFF] bg-[#0D1423] p-6 shadow-glow-strong sm:p-8 lg:-translate-y-2">
+            <!-- Badge Superior Más Elegido -->
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#1A6BFF] px-4 py-1 font-brand text-[11px] font-semibold uppercase tracking-[0.2em] text-white shadow-glow">
+                ★ Más elegido
+              </span>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between pt-1">
+                <h3 class="font-brand text-2xl font-semibold text-white">Impulso</h3>
+                <span class="rounded-full border border-[#1A6BFF]/30 bg-[#1A6BFF]/10 px-3 py-1 text-[11px] font-medium text-[#1A6BFF]">
+                  Mejor relación
+                </span>
+              </div>
+
+              <!-- Bloque de precio promocional vs normal -->
+              <div class="mt-6 border-b border-white/10 pb-6">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs text-[#8A9BB0]">Desde el 16 dic:</span>
+                  <span class="font-brand text-sm text-[#8A9BB0] line-through">$420.000</span>
+                </div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="font-brand text-4xl font-bold tracking-tight text-white sm:text-[44px]">
+                    $270.000
+                  </span>
+                  <span class="text-xs font-medium text-[#1A6BFF]">COP</span>
+                </div>
+                <p class="mt-1.5 text-xs font-medium text-[#1A6BFF]">
+                  Tarifa de diciembre (hasta el 15) · Ahorras $150.000
+                </p>
+              </div>
+
+              <!-- Lista exacta de entregables -->
+              <ul class="mt-6 space-y-3.5 text-sm text-white/95">
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="font-semibold text-white">3 Reels</strong> verticales editados</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="font-semibold text-white">6 Fotos</strong> editadas</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Grabación: <strong class="font-semibold text-white">1 h 30</strong></span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Entrega en <strong class="font-semibold text-white">4 días</strong></span>
+                </li>
+                <li class="flex items-start gap-3 rounded-xl border border-[#1A6BFF]/30 bg-[#1A6BFF]/10 p-3 text-xs leading-relaxed text-white/90">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  <span><strong class="text-white">Incluye además:</strong> Idea de publicación (gancho y texto) por Reel</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Botón WhatsApp Paquete Impulso -->
+            <div class="mt-8">
+              <a
+                data-wa-link="MSG_IMPULSO"
+                href="https://wa.me/573173282661"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#1A6BFF] px-5 py-4 font-brand text-sm font-semibold text-white shadow-glow transition hover:bg-[#1253CC]"
+              >
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.86-9.91 9.86Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                </svg>
+                <span>Elegir Impulso</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PAQUETE 3: CONSTANTE -->
+          <article class="flex flex-col justify-between rounded-2xl border border-[#1A6BFF]/18 bg-[#0D1423] p-6 shadow-card transition duration-300 hover:border-[#1A6BFF]/40 sm:p-8">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-brand text-2xl font-semibold text-white">Constante</h3>
+                <span class="rounded-full bg-[#080C14] px-3 py-1 text-[11px] font-medium text-[#8A9BB0]">
+                  Presencia total
+                </span>
+              </div>
+
+              <!-- Bloque de precio promocional vs normal -->
+              <div class="mt-6 border-b border-white/10 pb-6">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs text-[#8A9BB0]">Desde el 16 dic:</span>
+                  <span class="font-brand text-sm text-[#8A9BB0] line-through">$600.000</span>
+                </div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="font-brand text-4xl font-bold tracking-tight text-white sm:text-[42px]">
+                    $420.000
+                  </span>
+                  <span class="text-xs font-medium text-[#1A6BFF]">COP</span>
+                </div>
+                <p class="mt-1.5 text-xs font-medium text-[#1A6BFF]">
+                  Tarifa de diciembre (hasta el 15) · Ahorras $180.000
+                </p>
+              </div>
+
+              <!-- Lista exacta de entregables -->
+              <ul class="mt-6 space-y-3.5 text-sm text-white/90">
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="font-semibold text-white">5 Reels</strong> verticales editados</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="font-semibold text-white">10 Fotos</strong> editadas</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Grabación: <strong class="font-semibold text-white">2 h 30</strong></span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Entrega en <strong class="font-semibold text-white">6 días</strong></span>
+                </li>
+                <li class="flex items-start gap-3 rounded-xl border border-[#1A6BFF]/15 bg-[#080C14]/70 p-3 text-xs leading-relaxed text-[#8A9BB0]">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#1A6BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  <span><strong class="text-white">Incluye además:</strong> Idea por Reel y calendario del mes</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Botón WhatsApp Paquete Constante -->
+            <div class="mt-8">
+              <a
+                data-wa-link="MSG_CONSTANTE"
+                href="https://wa.me/573173282661"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#1A6BFF]/45 bg-[#080C14] px-5 py-3.5 font-brand text-sm font-semibold text-white transition hover:border-[#1A6BFF] hover:bg-[#1A6BFF] hover:shadow-glow"
+              >
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.86-9.91 9.86Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                </svg>
+                <span>Elegir Constante</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. QUIÉN ERES (EN DOS LÍNEAS + FOTO + INSTAGRAM @frankartmedia)
+    ====================================================================== -->
+    <section id="sobre-mi" class="border-t border-[#1A6BFF]/10 py-14 sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="flex flex-col items-center gap-6 rounded-2xl border border-[#1A6BFF]/20 bg-[#0D1423] p-6 text-center shadow-card sm:flex-row sm:p-8 sm:text-left">
+          <!-- Contenedor de retrato de Frank Arteaga -->
+          <!-- NOTA PARA FRANK: Reemplaza el src de la imagen por tu foto real (ej. src="img/frank-arteaga.jpg") -->
+          <div class="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-[#1A6BFF]/50 bg-[#080C14] shadow-glow sm:h-28 sm:w-28">
+            <img
+              src="https://placehold.co/300x300/0D1423/1A6BFF?text=FA"
+              onerror="this.src='https://placehold.co/300x300/0D1423/FFFFFF?text=Frank+Arteaga'"
+              alt="Retrato de Frank Arteaga — Producción audiovisual en Cali"
+              class="h-full w-full object-cover"
+            />
+          </div>
+
+          <div class="flex-1">
+            <div class="flex flex-col items-center justify-between gap-2 sm:flex-row">
+              <div class="flex flex-col items-center gap-1 sm:flex-row sm:gap-3">
+                <h2 class="font-brand text-xl font-semibold text-white sm:text-2xl">
+                  Frank Arteaga
+                </h2>
+                <span class="font-brand text-[10px] uppercase tracking-[0.22em] text-[#1A6BFF]">
+                  Cali, Colombia
+                </span>
+              </div>
+
+              <!-- Enlace directo a Instagram @frankartmedia -->
+              <a
+                href="https://www.instagram.com/frankartmedia/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar Instagram @frankartmedia"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#1A6BFF]/30 bg-[#080C14]/80 px-3 py-1 text-xs font-medium text-white transition hover:border-[#1A6BFF] hover:bg-[#1A6BFF]/15 hover:text-white"
+              >
+                <svg class="h-3.5 w-3.5 text-[#1A6BFF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+                <span>@frankartmedia</span>
+              </a>
+            </div>
+
+            <!-- Descripción exacta en dos líneas -->
+            <p class="mt-2.5 text-sm leading-relaxed text-[#8A9BB0] sm:text-[15px]">
+              Técnico en diseño e integración multimedia con 10 años de experiencia en producción audiovisual. Ayudo a negocios a verse profesionales y atraer más clientes con contenido real y directo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CIERRE CON FECHA LÍMITE (15 DE DICIEMBRE)
+    ====================================================================== -->
+    <section class="py-12 pb-24 sm:py-20 sm:pb-24">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="relative overflow-hidden rounded-3xl border border-[#1A6BFF]/35 bg-[#0D1423] px-6 py-12 text-center shadow-glow sm:px-12 sm:py-16">
+          <!-- Resplandor radial superior e inferior igual al wordmark -->
+          <div class="pointer-events-none absolute -top-24 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-[#1A6BFF]/25 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full bg-[#1A6BFF]/15 blur-2xl"></div>
+
+          <div class="relative z-10">
+            <span class="inline-block rounded-full border border-[#1A6BFF]/40 bg-[#080C14]/80 px-4 py-1 font-brand text-[11px] font-medium uppercase tracking-[0.24em] text-[#1A6BFF]">
+              Cupos limitados de temporada
+            </span>
+
+            <h2 class="mx-auto mt-5 max-w-2xl font-brand text-2xl font-semibold leading-tight text-white sm:text-4xl">
+              Tarifas de diciembre vigentes hasta el <span class="text-[#1A6BFF]">15 de diciembre</span>
+            </h2>
+
+            <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#8A9BB0] sm:text-base">
+              Aprovecha hoy los precios promocionales (<strong class="text-white">$100.000</strong> / <strong class="text-white">$270.000</strong> / <strong class="text-white">$420.000</strong>). A partir del <strong class="text-white">16 de diciembre</strong> aplican las tarifas normales ($180.000 / $420.000 / $600.000).
+            </p>
+
+            <!-- Botón final grande de WhatsApp -->
+            <div class="mt-8 flex flex-col items-center justify-center">
+              <a
+                data-wa-link="MSG_CIERRE"
+                href="https://wa.me/573173282661"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full max-w-md items-center justify-center gap-3 rounded-xl bg-[#1A6BFF] px-8 py-4 font-brand text-base font-semibold tracking-wide text-white shadow-glow-strong transition hover:bg-[#1253CC] hover:scale-[1.01] active:scale-[0.99] sm:w-auto"
+              >
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.86-9.91 9.86Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                </svg>
+                <span>Apartar mi cupo antes del 15</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER MINIMALISTA CON WORDMARK OFICIAL, INSTAGRAM Y WHATSAPP
+  ====================================================================== -->
+  <footer class="border-t border-[#1A6BFF]/15 bg-[#080C14] py-12 pb-24 sm:pb-12">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-center px-4 text-center">
+      <div class="font-brand text-2xl font-medium tracking-[0.06em] text-white">
+        Frank Arteaga
+      </div>
+      <div class="wordmark-rule mt-2.5"></div>
+      <div class="mt-3 font-brand text-[10px] uppercase tracking-[0.35em] text-[#1A6BFF]">
+        Producción audiovisual · Contenido · Web
       </div>
 
-      <div class="card featured">
-        <h3>Estándar</h3>
-        <div class="price">$1.100.000 - $1.350.000</div>
-        <ul class="features-list">
-          <li>8 Reels (15–45 seg)</li>
-          <li>10 Piezas gráficas</li>
-          <li>15–20 Fotos producto</li>
-          <li>2 Sesiones de grabación</li>
-        </ul>
+      <!-- Enlaces directos de contacto y redes -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="https://www.instagram.com/frankartmedia/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-[#1A6BFF]/25 bg-[#0D1423] px-4 py-2 text-xs font-medium text-white transition hover:border-[#1A6BFF] hover:bg-[#1A6BFF]/15"
+        >
+          <svg class="h-4 w-4 text-[#1A6BFF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>@frankartmedia</span>
+        </a>
+
+        <a
+          data-wa-link="MSG_HERO"
+          href="https://wa.me/573173282661"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-[#1A6BFF]/25 bg-[#0D1423] px-4 py-2 text-xs font-medium text-white transition hover:border-[#1A6BFF] hover:bg-[#1A6BFF]/15"
+        >
+          <svg class="h-3.5 w-3.5 fill-current text-[#1A6BFF]" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.86-9.91 9.86Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+          </svg>
+          <span>317 328 2661</span>
+        </a>
       </div>
 
-      <div class="card">
-        <h3>Full Pro</h3>
-        <div class="price">$1.600.000 - $1.950.000</div>
-        <ul class="features-list">
-          <li>12 Reels (15–60 seg)</li>
-          <li>16 Piezas gráficas</li>
-          <li>25–30 Fotos producto</li>
-          <li>3 Sesiones de grabación</li>
-        </ul>
-      </div>
-
-    </div>
-    <p class="disclaimer">* No incluye gestión de redes sociales ni publicación de contenido.</p>
-  </section>
-
-  <section class="quote-section">
-    <p class="quote-text">"Tú te encargas de la cocina, nosotros de que el mundo la quiera probar."</p>
-  </section>
-
-  <footer class="footer">
-    <p>¿Empezamos hoy?</p>
-    <a href="https://wa.me/573173282661" class="whatsapp-link">
-      Escribir al +57 317 328 2661
-    </a>
-  <!--
-    <div>
-    <a href="https://drive.google.com/drive/folders/1wM1q9WZpOhUg6a0H0215uZxAeeg9cWUb?usp=drive_link" class="portafolio">Portafolio</a>
-    </div>
-  -->
-    <div style="margin-top: 3px; font-size: 11px; color: var(--text-muted);">
-      Cali, Valle del Cauca
+      <p class="mt-5 text-xs text-[#8A9BB0]">
+        Cali, Valle del Cauca · Atención directa por WhatsApp
+      </p>
     </div>
   </footer>
-</div>
 
+  <!-- =====================================================================
+       BOTÓN FLOTANTE DISCRETO DE WHATSAPP EN MÓVIL
+  ====================================================================== -->
+  <div class="fixed right-4 bottom-4 z-50 sm:hidden">
+    <a
+      data-wa-link="MSG_HERO"
+      href="https://wa.me/573173282661"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp a Frank Arteaga (317 328 2661)"
+      class="flex h-14 w-14 items-center justify-center rounded-full bg-[#1A6BFF] text-white shadow-glow-strong transition active:scale-95"
+    >
+      <svg class="h-7 w-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.86-9.91 9.86Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- =====================================================================
+       LÓGICA DE INTERACTIVIDAD: ENLACES WHATSAPP Y CONTROL DE SONIDO EN REELS
+  ====================================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Generar automáticamente todos los enlaces de WhatsApp con mensajes prellenados
+      const waLinks = document.querySelectorAll("[data-wa-link]");
+      waLinks.forEach((anchor) => {
+        const msgKey = anchor.getAttribute("data-wa-link");
+        const message = CONFIG[msgKey] || CONFIG.MSG_HERO;
+        const encodedText = encodeURIComponent(message);
+        anchor.href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodedText}`;
+      });
+
+      // 2. Control de sonido (Mute / Unmute) exclusivo por tarjeta de video vertical
+      const reelCards = document.querySelectorAll(".reel-card");
+
+      reelCards.forEach((card) => {
+        const video = card.querySelector(".reel-video");
+        const fallback = card.querySelector(".reel-fallback");
+        const btn = card.querySelector(".mute-toggle-btn");
+        const iconMuted = btn.querySelector(".icon-muted");
+        const iconUnmuted = btn.querySelector(".icon-unmuted");
+        const label = btn.querySelector(".sound-label");
+
+        // Ocultar placeholder visual automáticamente cuando un video MP4 real cargue datos
+        if (video) {
+          video.addEventListener("loadeddata", () => {
+            if (fallback) fallback.classList.add("hidden");
+          });
+        }
+
+        // Alternar sonido al hacer clic/tap en el botón de cada video
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willUnmute = video ? video.muted : iconUnmuted.classList.contains("hidden");
+
+          // Silenciar los demás videos para que nunca suenen dos al mismo tiempo
+          reelCards.forEach((otherCard) => {
+            if (otherCard !== card) {
+              const otherVideo = otherCard.querySelector(".reel-video");
+              const otherMuted = otherCard.querySelector(".icon-muted");
+              const otherUnmuted = otherCard.querySelector(".icon-unmuted");
+              const otherLabel = otherCard.querySelector(".sound-label");
+              const otherBtn = otherCard.querySelector(".mute-toggle-btn");
+
+              if (otherVideo) otherVideo.muted = true;
+              otherMuted.classList.remove("hidden");
+              otherUnmuted.classList.add("hidden");
+              otherLabel.textContent = "Sin sonido";
+              otherBtn.classList.remove("bg-[#1A6BFF]", "border-[#1A6BFF]");
+            }
+          });
+
+          // Aplicar estado al video actual
+          if (willUnmute) {
+            if (video) {
+              video.muted = false;
+              video.play().catch(() => {});
+            }
+            iconMuted.classList.add("hidden");
+            iconUnmuted.classList.remove("hidden");
+            label.textContent = "Con sonido";
+            btn.classList.add("bg-[#1A6BFF]", "border-[#1A6BFF]");
+          } else {
+            if (video) video.muted = true;
+            iconMuted.classList.remove("hidden");
+            iconUnmuted.classList.add("hidden");
+            label.textContent = "Sin sonido";
+            btn.classList.remove("bg-[#1A6BFF]", "border-[#1A6BFF]");
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
